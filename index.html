@@ -157,7 +157,7 @@ zh:{
   uploadTitle:'数据上传 / 导出',chooseAgent:'归属代理',chooseDate:'数据日期',fileUpload:'选择文件（.xlsx/.xls/.csv）',
   pasteCsv:'或粘贴 CSV（首行表头与系统一致）',startUpload:'开始上传（全量覆盖）',exportCsv:'导出全部会员 CSV',
   uploadTip:'按所选代理 + 日期全量覆盖该代理名下数据；主键为用户ID',
-  date:'日期',lang:'语言',logout:'退出登录',noData:'暂无数据',save:'保存',cancel:'取消',confirm:'确认',
+  date:'日期',lang:'语言',logout:'退出登录',noData:'暂无数据',save:'保存',cancel:'取消',confirm:'确认',refresh:'刷新',
   dashboardTop:'账户名下汇总',pickDate:'选择日期',top5:'TOP 5',today:'今日',
   col:{'层级':'层级','会员编码':'会员编码','用户ID':'用户ID','用户名':'用户名','手机':'手机','上级':'上级','Token':'Token','总代收':'总代收','今日代收':'今日代收','总代付':'总代付','今日代付':'今日代付','今日USDT充值':'今日USDT充值','USDT笔数':'USDT笔数','有效会员':'有效会员','状态':'状态','创建时间':'创建时间'}
 },
@@ -175,7 +175,7 @@ en:{
   uploadTitle:'Data Upload / Export',chooseAgent:'Assigned Agent',chooseDate:'Data Date',fileUpload:'Choose file (.xlsx/.xls/.csv)',
   pasteCsv:'Or paste CSV (header matches system)',startUpload:'Upload (full overwrite)',exportCsv:'Export All Members CSV',
   uploadTip:'Full overwrite of the selected agent on the chosen date; key = User ID',
-  date:'Date',lang:'Language',logout:'Log out',noData:'No data',save:'Save',cancel:'Cancel',confirm:'Confirm',
+  date:'Date',lang:'Language',logout:'Log out',noData:'No data',save:'Save',cancel:'Cancel',confirm:'Confirm',refresh:'Refresh',
   dashboardTop:'Summary under your account',pickDate:'Pick date',top5:'TOP 5',today:'Today',
   col:{'层级':'Level','会员编码':'Code','用户ID':'User ID','用户名':'Username','手机':'Phone','上级':'Upline','Token':'Token','总代收':'Total In','今日代收':'Today In','总代付':'Total Out','今日代付':'Today Out','今日USDT充值':'USDT In','USDT笔数':'USDT Count','有效会员':'Valid','状态':'Status','创建时间':'Created'}
 }};
@@ -338,9 +338,14 @@ function mount(){
 }
 
 /* ---------- dashboard ---------- */
+async function refreshNow(btn){
+  if(btn){btn.disabled=true; btn.textContent='…';}
+  await syncRemote();
+  render();
+}
 function headBar(title, crumb){
   return `<div class="topbar"><div><h2>${title}</h2><div class="crumb">${crumb||''}</div></div>
-  <div class="acts">${dateSelectHTML()}<button class="lang-btn" onclick="switchLang()">${DB.lang==='zh'?'EN':'中文'}</button></div></div>`;
+  <div class="acts"><button class="lang-btn" onclick="refreshNow(this)">🔄 ${t('refresh')}</button>${dateSelectHTML()}<button class="lang-btn" onclick="switchLang()">${DB.lang==='zh'?'EN':'中文'}</button></div></div>`;
 }
 function viewDashboard(scope){
   const latest=latestScope();
