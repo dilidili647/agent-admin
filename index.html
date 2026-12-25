@@ -384,9 +384,10 @@ function viewRank(scope){
 }
 function rankRows(list){return list.map((m,i)=>rankRow(m,i)).join('');}
 function rankRow(m,i){
+  const isAdmin=sess().role==='admin';
   return `<div class="rank-row ${i<3?'top'+(i+1):''}">
     <div class="rank-no">${i+1}</div>
-    <div class="rank-main"><div class="name">${esc(m['用户名'])}</div><div class="sub">ID ${esc(m['用户ID'])} · ${esc(m['层级'])}</div></div>
+    <div class="rank-main"><div class="name">${esc(m['用户名'])}</div><div class="sub">ID ${esc(m['用户ID'])}${isAdmin?' · '+esc(m['层级']):''}</div></div>
     <div class="rank-val"><div class="v">${money(m[state.rankKey])}</div><div class="s">${th('总代收')} ${money(m['总代收'])} ｜ ${th('总代付')} ${money(m['总代付'])}</div></div>
   </div>`;
 }
@@ -408,7 +409,7 @@ function viewMembers(scope){
   if(state.page>pages)state.page=pages;
   const start=(state.page-1)*state.pageSize;
   const pageRows=list.slice(start,start+state.pageSize);
-  const hideCols=isAdmin?[]:['手机'];
+  const hideCols=isAdmin?[]:['手机','层级'];
   const cols=COLS.filter(c=>!hideCols.includes(c));
   let head=cols.map(c=>`<th>${th(c)}</th>`).join('');
   if(isAdmin)head+='<th>'+t('action')+'</th>';
